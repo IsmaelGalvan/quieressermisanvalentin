@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Letter</title>
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: 'Courier New', monospace;
+    background:#f6efe9;
+    overflow:hidden;
+}
+
+/* Fondo corazones */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image: radial-gradient(#ff9aa2 1.5px, transparent 1.5px);
+    background-size:30px 30px;
+    opacity:0.4;
+}
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope{
+    text-align:center;
+    cursor:pointer;
+    position:absolute;
+}
+
+.envelope-box{
+    width:140px;
+    height:90px;
+    background:#f4c2c2;
+    border:5px solid #e5989b;
+    position:relative;
+    margin:auto;
+}
+
+.envelope-box::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:70px solid transparent;
+    border-right:70px solid transparent;
+    border-top:45px solid #e5989b;
+    top:0;
+    left:0;
+}
+
+.envelope p{
+    margin-top:20px;
+    font-weight:bold;
+}
+
+/* =========================
+   LETTER WINDOW
+========================= */
+
+.letter-window{
+    width:380px;
+    background:#ffd6d6;
+    border:6px solid #ff8fab;
+    padding:20px;
+    text-align:center;
+    transform:scale(0);
+    opacity:0;
+    transition:0.4s ease;
+    position:absolute;
+    box-shadow:8px 8px 0px #ff8fab;
+}
+
+.letter-window.open{
+    transform:scale(1);
+    opacity:1;
+}
+
+/* Header pixel */
+.window-header{
+    background:#ff8fab;
+    padding:6px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+/* Gatito */
+.cat{
+    font-size:80px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    position:relative;
+    height:60px;
+}
+
+button{
+    padding:10px 25px;
+    border:4px solid #ff8fab;
+    background:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#ffe5ec;
+}
+
+/* =========================
+   SUCCESS SCREEN
+========================= */
+
+.success{
+    text-align:center;
+    transform:scale(0);
+    opacity:0;
+    transition:0.4s ease;
+    position:absolute;
+}
+
+.success.show{
+    transform:scale(1);
+    opacity:1;
+}
+
+.success h2{
+    color:#ff4d6d;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Envelope -->
+<div class="envelope" id="envelope">
+    <div class="envelope-box"></div>
+    <p>♡ Una carta para ti ♡</p>
+    <p>♡ De: tu novio ♡</p>
+    <p>♡ Para: el amor de mi vida ♡</p>
+</div>
+
+<!-- Letter Window -->
+<div class="letter-window" id="letter">
+    <div class="window-header">Amor ♥ ♥ ♥</div>
+    <h3>Te gustaría ser mi san valentín?</h3>
+    <div class="cat">🐱</div>
+
+    <div class="buttons" id="buttonContainer">
+        <button id="yesBtn">Si</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<!-- Success -->
+<div class="success" id="success">
+    <h2>Jujuuuy! ❤️</h2>
+    <div style="font-size:90px;">🐱</div>
+    <p>Tenemos una cita: 14 de febrero<br>Te verás hermosa 💕</p>
+</div>
+
+<script>
+
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const success = document.getElementById("success");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const container = document.getElementById("buttonContainer");
+
+let yesScale = 1;
+let noMoved = false;
+
+/* Abrir carta */
+envelope.addEventListener("click", () => {
+    envelope.style.display="none";
+    letter.classList.add("open");
+});
+
+/* Botón NO huye */
+noBtn.addEventListener("mouseover", () => {
+
+    if(!noMoved){
+        noBtn.style.position = "absolute";
+        noMoved = true;
+    }
+
+    const rect = container.getBoundingClientRect();
+
+    const x = Math.random() * (rect.width - 100);
+    const y = Math.random() * 40;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    /* YES crece cada vez */
+    yesScale += 0.15;
+    yesBtn.style.transform = `scale(${yesScale})`;
+});
+
+/* Botón YES */
+yesBtn.addEventListener("click", () => {
+    letter.style.display="none";
+    success.classList.add("show");
+});
+
+</script>
+
+</body>
+</html>
